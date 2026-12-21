@@ -203,11 +203,15 @@ async def test_view_file_with_curlies(datasette):
     assert "File with curlies in the name" in response.text
 
 
+# Datasette versions differ in which accessibility attributes they add.
+MENU_LINK = re.compile(r'<a\b[^>]*\shref="/-/ripgrep"[^>]*>ripgrep search</a>')
+
+
 @pytest.mark.asyncio
 async def test_menu_link(datasette):
     response = await datasette.client.get("/")
     assert response.status_code == 200
-    assert '<li><a href="/-/ripgrep">ripgrep search</a></li>' in response.text
+    assert MENU_LINK.search(response.text)
 
 
 @pytest.mark.asyncio
@@ -275,8 +279,4 @@ async def test_configuration(configured):
     # And check the navigation menu
     response2 = await datasette.client.get("/")
     assert response2.status_code == 200
-    menu_fragment = '<li><a href="/-/ripgrep">ripgrep search</a></li>'
-    if not configured:
-        assert menu_fragment not in response2.text
-    else:
-        assert menu_fragment in response2.text
+    assert bool(MENU_LINK.search(response2.text)) == configured

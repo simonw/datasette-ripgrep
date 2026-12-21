@@ -1,0 +1,41 @@
+[project]
+name = "datasette-ripgrep"
+version = "0.9a0"
+description = "Web interface for searching your code using ripgrep, built as a Datasette plugin"
+readme = "README.md"
+authors = [{name = "Simon Willison"}]
+license = "Apache-2.0"
+classifiers=[
+    "Framework :: Datasette"
+]
+requires-python = ">=3.11"
+dependencies = [
+    "datasette>=1.0a21"
+]
+
+[dependency-groups]
+dev = [
+    "pytest",
+    "pytest-asyncio",
+    "httpx"
+]
+
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
+
+[project.urls]
+Homepage = "https://github.com/simonw/datasette-ripgrep"
+Changelog = "https://github.com/simonw/datasette-ripgrep/releases"
+Issues = "https://github.com/simonw/datasette-ripgrep/issues"
+CI = "https://github.com/simonw/datasette-ripgrep/actions"
+
+[project.entry-points.datasette]
+ripgrep = "datasette_ripgrep"
+
+[tool.pytest.ini_options]
+asyncio_mode = "strict"
+asyncio_default_fixture_loop_scope = "function"
+
+[tool.setuptools.package-data]
+datasette_ripgrep = ["templates/*"]
